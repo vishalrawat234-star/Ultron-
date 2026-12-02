@@ -53,7 +53,8 @@ h1{font-size:17px;letter-spacing:3px;margin:0;color:var(--cyan);text-shadow:0 0 
 <script>
 // Client-side API keys can be viewed by anyone who can access this page.
 // For a public GitHub Pages deployment, move API calls to a serverless backend.
-const GEMINI_API_KEY = "AQ.Ab8RN6LIWsKZCZimKfwwMN6rr3L1n29yYeIVOU4nxBBBiMmAcw";
+// IMPORTANT: Add a NEW key generated in Google AI Studio here. The previously shared key is exposed and should be revoked.
+const GEMINI_API_KEY = "PASTE_NEW_GEMINI_API_KEY_HERE";
 const MODEL = "gemini-3.8-flash";
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const chatBox = document.getElementById("chat-box");
@@ -117,9 +118,12 @@ async function sendMessage(textOverride) {
       ...history,
       { role: "user", parts: [{ text: prompt }] }
     ];
-    const response = await fetch(`${API_URL}?key=${encodeURIComponent(GEMINI_API_KEY)}`, {
+    const response = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_API_KEY
+      },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents,
